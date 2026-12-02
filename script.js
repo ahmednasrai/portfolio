@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 1. Typing effect
-  const words = ["AI & Machine Learning Engineer", "Deep Learning Developer", "Python & Data Specialist", "FastAPI & Computer Vision Builder"];
+  const words = ["Data Science & Machine Learning", "Python · SQL · Power BI", "Cleaning, modelling, reporting", "scikit-learn & TensorFlow"];
   let wordIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
