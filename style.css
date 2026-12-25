@@ -484,6 +484,26 @@ html[data-theme="dark"] .theme-icon-sun {
   transform: translateY(0) scale(0.97);
 }
 
+/* Live demo button — filled pine accent */
+.btn-live {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-live:hover {
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: 0 6px 16px -6px var(--accent-glow);
+}
+
+.btn-live:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: var(--shadow-sm);
+}
+
 /* Resume button — accent outline, third tier in the CTA group */
 .btn-resume {
   border-color: var(--accent);
@@ -1305,6 +1325,18 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .project-body .btn {
   margin-top: auto;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+.project-body .project-actions .btn {
+  margin-top: 0;
 }
 
 .project-card:has(:focus-visible) {
