@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Ahmed Nasr — Information Systems student building end-to-end data science projects with Python, SQL and Power BI.">
+  <meta name="description" content="Portfolio of Ahmed Nasr — Information Systems student building end-to-end data science and AI projects with Python, SQL, Power BI, FastAPI and RAG.">
   <title>Ahmed Nasr — Data Science</title>
   <script>
     (function () {
@@ -95,6 +95,7 @@
             <li>scikit-learn</li>
             <li>Pandas</li>
             <li>Power BI</li>
+            <li>FastAPI</li>
           </ul>
         </div>
 
@@ -111,8 +112,8 @@
           </div>
           <div class="profile-stats">
             <div class="profile-stat">
-              <strong>4</strong>
-              <span>Data projects</span>
+              <strong>5</strong>
+              <span>Data &amp; AI projects</span>
             </div>
             <div class="profile-stat">
               <strong>312K+</strong>
@@ -138,7 +139,7 @@
         <div class="about-grid reveal">
           <div class="about-prose">
             <p>I'm an Information Systems undergraduate at Benha University who works on data science end to end: clean the data, explore it, train and compare models, then explain what the numbers actually mean.</p>
-            <p>Across four projects I have worked with 312,000+ records — predicting term-deposit subscriptions, benchmarking 15 regression models, exploring four years of US retail sales, and detecting credit-card fraud with a Keras neural network. Alongside those, I designed a five-table MySQL schema and built a Power BI dashboard during an NTI data-analyst track.</p>
+            <p>Across five projects I have worked with 312,000+ records — predicting term-deposit subscriptions, benchmarking 15 regression models, exploring four years of US retail sales, detecting credit-card fraud with a Keras neural network, and building a MongoDB + Google Gemini RAG assistant that cites its sources. Alongside those, I designed a five-table MySQL schema and built a Power BI dashboard during an NTI data-analyst track.</p>
           </div>
           <dl class="stats-panel">
             <div class="stat">
@@ -283,6 +284,20 @@
           </article>
 
           <article class="card skill-card reveal">
+            <span class="icon-tile" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
+            <h3>AI &amp; RAG Engineering</h3>
+            <p>Turning documents into grounded answers with retrieval-augmented generation, embeddings and source citations.</p>
+            <ul class="chip-list">
+              <li class="chip">Google Gemini API</li>
+              <li class="chip">RAG</li>
+              <li class="chip">Embeddings</li>
+              <li class="chip">Prompt engineering</li>
+              <li class="chip">FastAPI</li>
+              <li class="chip">Streamlit</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card reveal">
             <span class="icon-tile" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span>
             <h3>Data Visualization</h3>
             <p>Turning a table of numbers into a chart a stakeholder can read in ten seconds.</p>
@@ -300,11 +315,13 @@
             <p>The plumbing around the analysis: schemas, queries and reproducible notebooks.</p>
             <ul class="chip-list">
               <li class="chip">MySQL</li>
+              <li class="chip">MongoDB</li>
               <li class="chip">Relational schema design</li>
               <li class="chip">Jupyter Notebook</li>
               <li class="chip">Git / GitHub</li>
               <li class="chip">Streamlit</li>
               <li class="chip">FastAPI</li>
+              <li class="chip">Docker</li>
             </ul>
           </article>
         </div>
@@ -320,6 +337,67 @@
         </header>
 
         <div class="projects-grid">
+
+          <!-- MongoDB Gemini RAG -->
+          <article class="card project-card reveal">
+            <div class="project-media">
+              <div class="project-slider" role="group" aria-label="MongoDB Gemini RAG assistant screenshots">
+                <div class="slides">
+                  <div class="slide active">
+                    <img src="images/rag/api-overview.jpg" alt="Swagger docs listing the FastAPI endpoints for health, upload, ask, documents and delete" loading="lazy">
+                    <span class="slide-caption">FastAPI · five RAG endpoints</span>
+                  </div>
+                  <div class="slide">
+                    <img src="images/rag/upload-document.jpg" alt="Swagger UI for POST /upload with a sample store policy file selected" loading="lazy">
+                    <span class="slide-caption">Upload PDF, DOCX or TXT via /upload</span>
+                  </div>
+                  <div class="slide">
+                    <img src="images/rag/indexed-document.jpg" alt="Arabic Streamlit sidebar confirming the store policy file was indexed into two chunks" loading="lazy">
+                    <span class="slide-caption">Indexed · 2 chunks stored in MongoDB</span>
+                  </div>
+                  <div class="slide">
+                    <img src="images/rag/answer-sources.jpg" alt="Arabic Streamlit chat showing a grounded answer about payment methods with page-level source citations" loading="lazy">
+                    <span class="slide-caption">Grounded answer with [source - p. 1] citations</span>
+                  </div>
+                  <div class="slide">
+                    <img src="images/rag/no-answer.jpg" alt="Arabic Streamlit chat replying that shipping information is not available in the uploaded documents" loading="lazy">
+                    <span class="slide-caption">Refuses questions outside the documents</span>
+                  </div>
+                  <div class="slide">
+                    <img src="images/rag/ask-request.jpg" alt="Swagger UI for POST /ask with an Arabic question and session id request body" loading="lazy">
+                    <span class="slide-caption">POST /ask · Arabic or English questions</span>
+                  </div>
+                </div>
+              </div>
+              <div class="media-controls">
+                <span class="slide-count" aria-live="polite">1 / 6</span>
+                <div class="media-buttons">
+                  <button class="slider-btn prev-btn" aria-label="Previous screenshot"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                  <button class="slider-btn next-btn" aria-label="Next screenshot"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3>MongoDB Gemini RAG Assistant</h3>
+              <p>A layered RAG assistant that ingests PDF, DOCX and TXT files, chunks and embeds them with Google Gemini into MongoDB, then answers Arabic or English questions with page-level citations — and refuses anything the documents don't cover.</p>
+              <dl class="project-stats">
+                <div><dt>Endpoints</dt><dd>5</dd></div>
+                <div><dt>Embeddings</dt><dd>3072-d</dd></div>
+                <div><dt>Top-K</dt><dd>4</dd></div>
+              </dl>
+              <ul class="chip-list">
+                <li class="chip">Python</li>
+                <li class="chip">FastAPI</li>
+                <li class="chip">MongoDB</li>
+                <li class="chip">Google Gemini</li>
+                <li class="chip">RAG</li>
+                <li class="chip">Streamlit</li>
+                <li class="chip">Docker</li>
+              </ul>
+              <a href="https://github.com/ahmednasrai/mongodb-gemini-rag" target="_blank" rel="noopener" class="btn btn-ghost btn-small"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
+            </div>
+          </article>
 
           <!-- Bank Marketing -->
           <article class="card project-card reveal">
